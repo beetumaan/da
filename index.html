@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Glow-Up Plan</title>
+<meta name="description" content="A day-by-day routine for our December wedding glow-up — workouts, meals, posture and skincare." />
+
+<!-- Fonts: Poppins (cheerful display) + Roboto (Material 3 UI) + Material Symbols -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+<style>
+/* ============================================================
+   MATERIAL 3 — light, cheerful, expressive
+   Custom tonal palette: rose primary + green / violet / amber / indigo accents
+   ============================================================ */
+:root{
+  /* Primary — rose */
+  --primary:#B7265C; --on-primary:#FFFFFF;
+  --primary-container:#FFD9E2; --on-primary-container:#3E001C;
+
+  /* Category accents (color-coded timeline) */
+  --green:#2E7D52; --green-c:#B8F1CC; --on-green-c:#00210F;
+  --violet:#6B4EA0; --violet-c:#E9DDFF; --on-violet-c:#24005A;
+  --amber:#8A5100; --amber-c:#FFDDB8; --on-amber-c:#2C1600;
+  --indigo:#1E5FA8; --indigo-c:#D6E3FF; --on-indigo-c:#001B3D;
+  --blue:#1565A0; --blue-c:#D2E4FF; --on-blue-c:#001D34;
+
+  /* Neutral surfaces — warm tint */
+  --surface:#FFF8F7;
+  --sc-lowest:#FFFFFF;
+  --sc-low:#FFF0EF;
+  --sc:#FCE9E8;
+  --sc-high:#F7E3E2;
+  --sc-highest:#F1DDDD;
+  --on-surface:#22191A;
+  --on-surface-var:#524345;
+  --outline:#85737A;
+  --outline-var:#D8C2C4;
+
+  /* Shape */
+  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:28px; --r-full:999px;
+
+  /* Elevation */
+  --e1:0 1px 2px rgba(60,10,30,.10), 0 1px 3px 1px rgba(60,10,30,.06);
+  --e2:0 1px 2px rgba(60,10,30,.12), 0 2px 6px 2px rgba(60,10,30,.08);
+  --e3:0 4px 8px 3px rgba(60,10,30,.08), 0 1px 3px rgba(60,10,30,.14);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--surface);
+  color:var(--on-surface);
+  font-family:"Roboto",system-ui,-apple-system,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:96px;
+}
+h1,h2,h3,h4{font-family:"Poppins",sans-serif;margin:0;line-height:1.2;}
+.msr{
+  font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;
+  font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;
+  display:inline-block;white-space:nowrap;direction:ltr;
+  -webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased;
+  vertical-align:middle;user-select:none;
+}
+
+/* ---------- App bar ---------- */
+.appbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--sc-low);
+  border-bottom:1px solid var(--outline-var);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand-mark{
+  width:44px;height:44px;flex:none;border-radius:var(--r-md);
+  background:var(--primary-container);color:var(--primary);
+  display:grid;place-items:center;
+}
+.brand-mark .msr{font-size:26px;}
+.brand-text{min-width:0;}
+.brand-text .title{font-size:1.12rem;font-weight:600;color:var(--on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand-text .sub{font-size:.72rem;color:var(--on-surface-var);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.countdown-pill{
+  margin-left:auto;flex:none;
+  display:flex;align-items:center;gap:6px;
+  background:var(--primary);color:var(--on-primary);
+  padding:8px 14px;border-radius:var(--r-full);
+  font-size:.82rem;font-weight:700;font-family:"Poppins";
+  box-shadow:var(--e1);
+}
+.countdown-pill .msr{font-size:18px;}
+
+/* ---------- Tabs ---------- */
+.tabs{
+  position:sticky;top:65px;z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--outline-var);
+  display:flex;gap:2px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  appearance:none;border:none;background:none;cursor:pointer;
+  font-family:"Roboto";font-size:.82rem;font-weight:500;
+  color:var(--on-surface-var);
+  padding:14px 18px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  position:relative;white-space:nowrap;flex:1 0 auto;
+  transition:color .2s;
+}
+.tab .msr{font-size:22px;}
+.tab:hover{color:var(--on-surface);}
+.tab[aria-selected="true"]{color:var(--primary);}
+.tab[aria-selected="true"]::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;
+  background:var(--primary);border-radius:3px 3px 0 0;
+}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 0;}
+.panel{display:none;animation:rise .35s ease both;}
+.panel.active{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+.section-head{margin:2px 2px 12px;}
+.section-head h2{font-size:1.35rem;font-weight:700;}
+.section-head p{margin:4px 0 0;color:var(--on-surface-var);font-size:.92rem;}
+
+/* ---------- Day chips ---------- */
+.daybar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;}
+.daybar::-webkit-scrollbar{display:none;}
+.daychip{
+  appearance:none;cursor:pointer;flex:none;
+  border:1px solid var(--outline-var);background:var(--sc-lowest);
+  color:var(--on-surface);border-radius:var(--r-sm);
+  padding:8px 6px;min-width:56px;text-align:center;
+  font-family:"Roboto";transition:all .18s;
+}
+.daychip .dow{font-size:.72rem;color:var(--on-surface-var);font-weight:500;}
+.daychip .type{font-size:.66rem;margin-top:3px;color:var(--on-surface-var);white-space:nowrap;}
+.daychip.today{border-color:var(--primary);}
+.daychip.today .dow::after{content:" •";color:var(--primary);}
+.daychip[aria-pressed="true"]{
+  background:var(--primary);border-color:var(--primary);box-shadow:var(--e1);
+}
+.daychip[aria-pressed="true"] .dow,
+.daychip[aria-pressed="true"] .type{color:var(--on-primary);}
+
+/* ---------- Targets strip ---------- */
+.targets{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;}
+.targets::-webkit-scrollbar{display:none;}
+.target{
+  appearance:none;cursor:pointer;flex:none;
+  display:flex;align-items:center;gap:6px;
+  border:1px solid var(--outline-var);background:var(--sc-lowest);
+  color:var(--on-surface-var);border-radius:var(--r-full);
+  padding:6px 12px;font-family:"Roboto";font-size:.78rem;font-weight:500;white-space:nowrap;
+  transition:all .18s;
+}
+.target .msr{font-size:18px;color:var(--outline);}
+.target .tick{font-size:18px;opacity:0;margin-left:-4px;width:0;transition:.18s;}
+.target.done{background:var(--green-c);border-color:var(--green-c);color:var(--on-green-c);}
+.target.done .msr{color:var(--green);}
+.target.done .tick{opacity:1;width:18px;margin-left:0;color:var(--green);}
+
+/* ---------- Progress ---------- */
+.dayprogress{display:flex;align-items:center;gap:12px;margin:0 2px 16px;}
+.dp-label{font-size:.82rem;color:var(--on-surface-var);white-space:nowrap;}
+.dp-label b{font-family:"Poppins";color:var(--primary);}
+.dp-track{flex:1;height:6px;border-radius:var(--r-full);background:var(--sc-highest);overflow:hidden;}
+.dp-fill{height:100%;width:0;background:var(--primary);border-radius:var(--r-full);transition:width .35s ease;}
+
+/* ---------- Day summary banner (changes on switch) ---------- */
+.day-summary{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(120deg,var(--primary-container),#FFE7CC);
+  border-radius:var(--r-lg);padding:14px 16px;margin-bottom:16px;
+  animation:rise .32s ease both;
+}
+.day-summary.rest{background:linear-gradient(120deg,var(--indigo-c),#DDEFE0);}
+.day-summary .ds-icon{width:46px;height:46px;flex:none;border-radius:var(--r-md);background:rgba(255,255,255,.62);color:var(--primary);display:grid;place-items:center;}
+.day-summary.rest .ds-icon{color:var(--indigo);}
+.day-summary .ds-icon .msr{font-size:26px;}
+.day-summary .ds-main{display:flex;flex-direction:column;min-width:0;flex:1;}
+.day-summary .ds-day{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--primary);}
+.day-summary.rest .ds-day{color:var(--indigo);}
+.day-summary .ds-focus{font-family:"Poppins";font-weight:600;font-size:1.02rem;color:#3a0f22;line-height:1.2;}
+.day-summary.rest .ds-focus{color:#0d2a4a;}
+.day-summary .ds-pill{flex:none;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.72);color:var(--green);font-weight:700;font-family:"Poppins";font-size:.74rem;padding:6px 11px;border-radius:var(--r-full);}
+.day-summary .ds-pill .msr{font-size:16px;}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:8px;}
+.tl-item{position:relative;display:flex;gap:14px;padding-bottom:14px;}
+.tl-line{position:absolute;left:29px;top:44px;bottom:0;width:2px;background:var(--outline-var);}
+.tl-item:last-child .tl-line{display:none;}
+.tl-icon{
+  width:44px;height:44px;flex:none;border-radius:var(--r-md);
+  display:grid;place-items:center;z-index:1;
+}
+.tl-icon .msr{font-size:24px;}
+.tl-card{
+  flex:1;min-width:0;background:var(--sc-lowest);
+  border:1px solid var(--outline-var);border-radius:var(--r-md);
+  padding:13px 15px;box-shadow:var(--e1);transition:opacity .2s;
+}
+.tl-time{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--on-surface-var);}
+.tl-card h4{font-size:1.02rem;font-weight:600;margin:2px 0 6px;display:flex;align-items:center;gap:8px;justify-content:space-between;}
+.tl-card h4 .h-txt{display:flex;flex-direction:column;}
+.tl-card p{margin:0;font-size:.9rem;color:var(--on-surface-var);}
+.tl-check{
+  appearance:none;cursor:pointer;flex:none;
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--outline);background:transparent;
+  display:grid;place-items:center;color:transparent;transition:.15s;
+}
+.tl-check .msr{font-size:18px;}
+.tl-item.done .tl-card{opacity:.62;}
+.tl-item.done .tl-check{background:var(--green);border-color:var(--green);color:#fff;}
+.tl-item.done h4 .h-txt{text-decoration:line-through;text-decoration-color:var(--outline);}
+
+/* color variants for icons */
+.c-amber .tl-icon,.pill.c-amber{background:var(--amber-c);color:var(--amber);}
+.c-violet .tl-icon,.pill.c-violet{background:var(--violet-c);color:var(--violet);}
+.c-green .tl-icon,.pill.c-green{background:var(--green-c);color:var(--green);}
+.c-rose .tl-icon,.pill.c-rose{background:var(--primary-container);color:var(--primary);}
+.c-indigo .tl-icon,.pill.c-indigo{background:var(--indigo-c);color:var(--indigo);}
+.c-blue .tl-icon,.pill.c-blue{background:var(--blue-c);color:var(--blue);}
+
+/* mini lists inside cards (posture / exercises) */
+.mini{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;}
+.mini li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.88rem;}
+.mini li .nm{color:var(--on-surface);}
+.mini li .rp{flex:none;font-size:.74rem;font-weight:700;font-family:"Poppins";color:var(--primary);background:var(--primary-container);padding:2px 9px;border-radius:var(--r-full);}
+.swap{display:block;font-size:.74rem;color:var(--on-surface-var);margin-top:1px;}
+.rt-when{display:block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--on-surface-var);margin:14px 0 4px;}
+
+/* ---------- Generic cards / grids ---------- */
+.card{
+  background:var(--sc-lowest);border:1px solid var(--outline-var);
+  border-radius:var(--r-lg);padding:18px 18px;box-shadow:var(--e1);margin-bottom:14px;
+}
+.card > h3{font-size:1.12rem;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.card > h3 .badge{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;flex:none;}
+.card > h3 .badge .msr{font-size:22px;}
+.card p{margin:0 0 8px;font-size:.92rem;color:var(--on-surface-var);}
+.card p:last-child{margin-bottom:0;}
+
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr;}}
+
+/* chips row */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+.chip{
+  font-size:.78rem;font-weight:500;padding:6px 12px;border-radius:var(--r-full);
+  background:var(--sc-high);color:var(--on-surface);
+}
+.chip.g{background:var(--green-c);color:var(--on-green-c);}
+
+/* meal blocks */
+.meal{border-top:1px solid var(--outline-var);padding-top:9px;margin-top:9px;}
+.meal:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+.meal .k{font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:6px;}
+.meal .k .msr{font-size:16px;}
+.meal .v{font-size:.9rem;margin-top:2px;}
+.protein-pill{
+  display:inline-flex;align-items:center;gap:5px;margin-top:12px;
+  background:var(--green-c);color:var(--on-green-c);
+  font-size:.76rem;font-weight:700;font-family:"Poppins";
+  padding:5px 12px;border-radius:var(--r-full);
+}
+.protein-pill .msr{font-size:16px;}
+
+.mealcard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.mealcard-head h3{font-size:1.1rem;font-weight:600;}
+.mealcard-head .tag{font-size:.72rem;font-weight:600;color:var(--on-surface-var);background:var(--sc-high);padding:4px 10px;border-radius:var(--r-full);}
+.card.is-today{border-color:var(--primary);box-shadow:0 0 0 1.5px var(--primary), var(--e1);}
+.today-badge{font-family:"Roboto";font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--on-primary);background:var(--primary);padding:3px 8px;border-radius:var(--r-full);vertical-align:middle;margin-left:8px;}
+
+/* do / limit / skip lists */
+.dl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:9px;}
+.dl li{display:flex;gap:10px;font-size:.9rem;}
+.dl li .msr{flex:none;font-size:20px;margin-top:1px;}
+.dl .yes .msr{color:var(--green);}
+.dl .no .msr{color:var(--primary);}
+
+/* accordion */
+details.acc{border:1px solid var(--outline-var);border-radius:var(--r-md);background:var(--sc-lowest);margin-bottom:10px;overflow:hidden;}
+details.acc>summary{
+  cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;font-family:"Poppins";font-size:.98rem;
+  display:flex;align-items:center;gap:10px;
+}
+details.acc>summary::-webkit-details-marker{display:none;}
+details.acc>summary .msr.chev{margin-left:auto;transition:transform .2s;color:var(--on-surface-var);}
+details.acc[open]>summary .msr.chev{transform:rotate(180deg);}
+details.acc .body{padding:0 16px 16px;font-size:.9rem;color:var(--on-surface-var);}
+details.acc .body p{margin:0 0 8px;}
+
+/* exercise how-to */
+details.how{margin-top:8px;}
+details.how>summary{cursor:pointer;list-style:none;font-size:.76rem;color:var(--primary);font-weight:600;display:inline-flex;align-items:center;gap:4px;}
+details.how>summary::-webkit-details-marker{display:none;}
+details.how .tip{font-size:.82rem;color:var(--on-surface-var);margin-top:5px;padding-left:2px;}
+
+/* ---------- Overview hero ---------- */
+.hero{
+  border-radius:var(--r-xl);padding:30px 24px;margin-bottom:20px;
+  background:linear-gradient(135deg,#FFD9E2 0%,#FFE7CC 45%,#CBEFD6 100%);
+  position:relative;overflow:hidden;
+}
+.hero .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);}
+.hero h2{font-size:2rem;font-weight:700;margin:6px 0 8px;color:#3a0f22;max-width:22ch;}
+.hero p{margin:0;color:#5a2338;font-size:.98rem;max-width:44ch;}
+.hero .big-count{
+  margin-top:18px;display:inline-flex;align-items:baseline;gap:8px;
+  background:rgba(255,255,255,.65);border-radius:var(--r-lg);padding:12px 18px;
+  backdrop-filter:blur(2px);
+}
+.hero .big-count .n{font-family:"Poppins";font-weight:700;font-size:2rem;color:var(--primary);line-height:1;}
+.hero .big-count .u{font-size:.9rem;color:#5a2338;font-weight:500;}
+
+.levers{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:640px){.levers{grid-template-columns:1fr 1fr;}}
+.lever{background:var(--sc-lowest);border:1px solid var(--outline-var);border-radius:var(--r-md);padding:16px;box-shadow:var(--e1);}
+.lever .ic{width:40px;height:40px;border-radius:var(--r-sm);display:grid;place-items:center;margin-bottom:10px;}
+.lever h4{font-size:1rem;font-weight:600;margin-bottom:4px;}
+.lever p{font-size:.85rem;color:var(--on-surface-var);margin:0;}
+
+/* truth list */
+.truth{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--outline-var);}
+.truth:last-child{border-bottom:none;}
+.truth .e{font-size:1.4rem;flex:none;line-height:1;}
+.truth b{font-family:"Poppins";}
+.truth span{font-size:.9rem;color:var(--on-surface-var);}
+
+/* milestones */
+.ms{position:relative;padding-left:34px;}
+.ms::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--outline-var);}
+.ms-item{position:relative;padding-bottom:18px;}
+.ms-item:last-child{padding-bottom:0;}
+.ms-item .dot{position:absolute;left:-34px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--primary-container);color:var(--primary);display:grid;place-items:center;}
+.ms-item .dot .msr{font-size:15px;}
+.ms-item h4{font-size:.98rem;font-weight:600;}
+.ms-item .when{font-size:.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.03em;}
+.ms-item p{font-size:.88rem;color:var(--on-surface-var);margin:3px 0 0;}
+
+/* callout */
+.callout{
+  background:var(--primary-container);color:var(--on-primary-container);
+  border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.callout .msr{flex:none;color:var(--primary);font-size:28px;}
+.callout h3{font-size:1.05rem;margin-bottom:4px;}
+.callout p{font-size:.9rem;margin:0;color:var(--on-primary-container);opacity:.9;}
+
+.note{font-size:.78rem;color:var(--on-surface-var);text-align:center;padding:22px 12px 6px;line-height:1.55;}
+
+/* ---------- FAB ---------- */
+.fab{
+  position:fixed;right:18px;bottom:22px;z-index:40;
+  display:flex;align-items:center;gap:9px;
+  background:var(--primary);color:var(--on-primary);
+  border:none;cursor:pointer;
+  padding:15px 20px;border-radius:var(--r-md);
+  font-family:"Poppins";font-weight:600;font-size:.9rem;
+  box-shadow:var(--e3);transition:transform .15s;
+}
+.fab:hover{transform:translateY(-2px);}
+.fab .msr{font-size:22px;}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px;}
+</style>
+</head>
+<body>
+
+<!-- ================= APP BAR ================= -->
+<header class="appbar">
+  <div class="brand">
+    <div class="brand-mark"><span class="msr">auto_awesome</span></div>
+    <div class="brand-text">
+      <div class="title">Our Glow-Up Plan</div>
+      <div class="sub" id="brandSub">Getting wedding-ready, together</div>
+    </div>
+  </div>
+  <div class="countdown-pill"><span class="msr">favorite</span><span id="pillCount">—</span></div>
+</header>
+
+<!-- ================= TABS ================= -->
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" aria-selected="true"  data-tab="daily"><span class="msr">today</span>Daily</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="diet"><span class="msr">restaurant</span>Diet</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="exercises"><span class="msr">exercise</span>Exercises</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="skincare"><span class="msr">spa</span>Skincare</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="overview"><span class="msr">favorite</span>Overview</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ DAILY ============ -->
+  <section class="panel active" id="daily" role="tabpanel">
+    <div class="section-head">
+      <h2 id="dayTitle">Today</h2>
+    </div>
+
+    <div class="daybar" id="daybar"></div>
+
+    <div class="day-summary" id="daySummary"></div>
+
+    <div class="targets" id="targets"></div>
+
+    <div class="dayprogress">
+      <span class="dp-label"><b id="progNum">0 of 9</b> done today</span>
+      <div class="dp-track"><div class="dp-fill" id="dpFill"></div></div>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ============ DIET ============ -->
+  <section class="panel" id="diet" role="tabpanel">
+    <div class="section-head">
+      <h2>Eating plan</h2>
+      <p>Eggetarian, high-protein, and different every day so you never get bored.</p>
+    </div>
+
+    <details class="acc" open>
+      <summary><span class="msr">insights</span>The 3 rules that do 90% of the work<span class="msr chev">expand_more</span></summary>
+      <div class="body">
+        <p><b>1. Fill the plate right</b> — half veg/salad, a quarter protein, a quarter complex carbs (roti, brown rice, oats), plus a thumb of healthy fat.</p>
+        <p><b>2. Protein at every meal</b> — the #1 lever for both fat loss and building the muscle under your skinny arms/legs. Aim ~1.5–2 g per kg body weight a day.</p>
+        <p><b>3. The 80/20 rule</b> — eat well ~80% of the time, relax for the other 20% so you can still enjoy the pre-wedding functions. No food is banned.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="msr">egg</span>Your eggetarian protein toolkit<span class="msr chev">expand_more</span></summary>
+      <div class="body">
+        <p>Rough protein per serving — build meals around these:</p>
+        <div class="chips">
+          <span class="chip g">Eggs · 6g each</span>
+          <span class="chip g">Paneer · 18g/100g</span>
+          <span class="chip g">Greek yogurt · 10g</span>
+          <span class="chip g">Milk · 8g/glass</span>
+          <span class="chip g">Dal/rajma/chole · 7–9g</span>
+          <span class="chip g">Soy chunks · 50g/100g</span>
+          <span class="chip g">Tofu · 13g/100g</span>
+          <span class="chip g">Sprouts &amp; besan</span>
+        </div>
+        <p style="margin-top:10px;">Optional: a scoop of whey or plant protein if you're falling short — a convenience, not a must.</p>
+      </div>
+    </details>
+
+    <h3 style="font-family:Poppins;font-size:1.1rem;margin:22px 2px 12px;">This week, day by day</h3>
+    <div id="mealcards"></div>
+
+    <div class="card">
+      <h3><span class="badge c-blue"><span class="msr">local_cafe</span></span>Drinks — the honest guide</h3>
+      <p>No drink magically clears skin or melts fat. But hydration and a couple of smart swaps genuinely help.</p>
+      <ul class="dl">
+        <li class="yes"><span class="msr">check_circle</span><span><b>Water is the MVP</b> — aim 2.5–3 L/day. In Delhi's winter you'll feel less thirsty but still need it; keep a bottle in sight.</span></li>
+        <li class="yes"><span class="msr">check_circle</span><span>Green tea (1–2 cups), buttermilk/chaas, milk, and warm lemon water are all good, gentle choices.</span></li>
+        <li class="yes"><span class="msr">check_circle</span><span>Tea/coffee is fine in moderation — a cup before a workout even helps. Just watch the sugar and skip it late.</span></li>
+        <li class="no"><span class="msr">cancel</span><span><b>Cut down</b> sugary/packaged drinks and alcohol — it dehydrates skin, hurts sleep, and adds empty calories.</span></li>
+        <li class="no"><span class="msr">cancel</span><span><b>Skip the hype</b> — detox waters and slimming teas are marketing. Your water bottle beats all of them.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EXERCISES ============ -->
+  <section class="panel" id="exercises" role="tabpanel">
+    <div class="section-head">
+      <h2>Workouts</h2>
+      <p>3 full-body sessions a week, built to add muscle and pull those shoulders back. Works at the gym or at home.</p>
+    </div>
+
+    <div class="callout">
+      <span class="msr">tips_and_updates</span>
+      <div>
+        <h3>How to actually get results</h3>
+        <p>Start light and nail your form (a few sessions with a trainer is worth it). Warm up 5 min. Each week, add a rep or a little weight — that steady <b>progression</b> is what changes your body. Sore is normal; sharp pain isn't.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge c-violet"><span class="msr">self_improvement</span></span>Daily posture reset · 5 min</h3>
+      <p>Do this <b>every day</b> — it's the fastest visible win for both of you and directly fixes the inward shoulders.</p>
+      <ul class="mini" id="postureList"></ul>
+    </div>
+
+    <div id="workoutCards"></div>
+
+    <div class="card">
+      <h3><span class="badge c-indigo"><span class="msr">directions_walk</span></span>Cardio &amp; steps</h3>
+      <p><b>Walk 8,000–10,000 steps a day</b> — an evening walk together is the perfect couple habit and fat-loss tool.</p>
+      <p>Add 1–2 easy cardio sessions a week (brisk walk, cycling, light intervals) for your heart and a little extra fat loss. Don't overdo it — too much cardio eats into the muscle you're building.</p>
+    </div>
+  </section>
+
+  <!-- ============ SKINCARE ============ -->
+  <section class="panel" id="skincare" role="tabpanel">
+    <div class="section-head">
+      <h2>Skin &amp; thyroid care</h2>
+      <p>The simple do's and don'ts that actually move the needle — plus thyroid care for her.</p>
+    </div>
+
+    <div class="callout">
+      <span class="msr">lightbulb</span>
+      <div>
+        <h3>The honest short version</h3>
+        <p>Glowing skin isn't about special drinks. It's sleep, daily sunscreen, a good varied diet, and going easy on sugar, alcohol and smoking. Everything below is just the detail.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge c-green"><span class="msr">check_circle</span></span>Skincare — do</h3>
+      <ul class="dl">
+        <li class="yes"><span class="msr">wb_sunny</span><span><b>Sunscreen daily</b> (SPF 30–50), reapply outdoors, add sunglasses or a hat — the single biggest thing for glow and ageing.</span></li>
+        <li class="yes"><span class="msr">bedtime</span><span><b>Sleep 7–8 hours</b> — skin repairs overnight.</span></li>
+        <li class="yes"><span class="msr">water_drop</span><span><b>Stay hydrated</b> — enough water that your urine runs pale; eat colourful veg, fruit, protein and omega-3s.</span></li>
+        <li class="yes"><span class="msr">spa</span><span><b>Keep it gentle &amp; simple</b> — remove makeup before bed, clean pillowcases, lukewarm water, and a richer moisturizer once Delhi turns cold.</span></li>
+        <li class="yes"><span class="msr">science</span><span><b>Introduce actives slowly</b> — one at a time, patch-test first (a vitamin C in the morning or a retinoid at night, if you want them).</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge c-rose"><span class="msr">block</span></span>Skincare — don't</h3>
+      <ul class="dl">
+        <li class="no"><span class="msr">remove</span><span>Over-exfoliate or pile on several actives at once — the fastest way to wreck your skin barrier.</span></li>
+        <li class="no"><span class="msr">remove</span><span>Hot water, harsh scrubs, sleeping in makeup, or picking at spots.</span></li>
+        <li class="no"><span class="msr">remove</span><span>DIY lemon or baking-soda "hacks" on your face — they can burn.</span></li>
+        <li class="no"><span class="msr">remove</span><span>Try brand-new products in the final 2–3 weeks before the wedding — book facials well ahead, never the week of.</span></li>
+        <li class="no"><span class="msr">remove</span><span>Crash diets, or too much sugar, alcohol and smoking — they all dull skin.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge c-violet"><span class="msr">medication</span></span>Thyroid care — for her</h3>
+      <span class="rt-when">Do</span>
+      <ul class="dl">
+        <li class="yes"><span class="msr">schedule</span><span><b>Take the pill the same way every day</b> — first thing, with plain water, then wait ~30–60 min before coffee, tea, milk or breakfast.</span></li>
+        <li class="yes"><span class="msr">restaurant</span><span><b>Get selenium, iron &amp; zinc from food</b> — a Brazil nut or two, eggs, seeds, legumes and greens; pair iron-rich meals with vitamin C (amla, lemon, citrus).</span></li>
+        <li class="yes"><span class="msr">event_available</span><span><b>Keep up periodic thyroid checks</b>; if she changes her diet a lot, ask her doctor whether to re-test.</span></li>
+      </ul>
+      <span class="rt-when">Avoid</span>
+      <ul class="dl">
+        <li class="no"><span class="msr">remove</span><span><b>High-dose iodine or kelp/seaweed supplements</b> and herbal "thyroid booster" pills — iodised salt is all she needs.</span></li>
+        <li class="no"><span class="msr">remove</span><span><b>Calcium/iron supplements, big soy servings or milky drinks right on top of the pill</b> — keep them a few hours apart (normal amounts later are fine).</span></li>
+        <li class="no"><span class="msr">remove</span><span><b>"Detox"/"slimming" teas and crash diets</b> — they can interfere with thyroid and are rough on hair and skin.</span></li>
+      </ul>
+      <p style="margin-top:10px;font-size:.84rem;">She does <b>not</b> need to avoid soy, dairy or cooked veg like cauliflower/cabbage in normal amounts — it's only about timing around the pill. Her doctor has the final say.</p>
+    </div>
+
+    <div class="callout">
+      <span class="msr">celebration</span>
+      <div>
+        <h3>Wedding-week reminder</h3>
+        <p>Last 2–3 weeks: no new products, keep the routine simple, sleep lots, hydrate, and don't start any crash plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="panel" id="overview" role="tabpanel">
+    <div class="hero">
+      <div class="eyebrow">Our December glow-up</div>
+      <h2>Five months to our healthiest, happiest selves.</h2>
+      <p>No crash diets. Just steady habits — better food, real strength, taller posture, and a genuine glow, built to peak on the big day.</p>
+      <div class="big-count"><span class="n" id="heroWeeks">—</span><span class="u" id="heroWeeksU">weeks to go</span></div>
+    </div>
+
+    <div class="section-head"><h2 style="font-size:1.3rem;">How this works — the 4 levers</h2></div>
+    <div class="levers" style="margin-bottom:20px;">
+      <div class="lever"><div class="ic c-rose"><span class="msr">fitness_center</span></div><h4>Protein + lifting</h4><p>Builds the muscle under your skinny arms &amp; legs and tones hers.</p></div>
+      <div class="lever"><div class="ic c-green"><span class="msr">restaurant</span></div><h4>Smart food + steps</h4><p>Slowly trims the belly and arm fat, the sustainable way.</p></div>
+      <div class="lever"><div class="ic c-violet"><span class="msr">self_improvement</span></div><h4>Posture routine</h4><p>Pulls the inward shoulders back — you'll both stand taller fast.</p></div>
+      <div class="lever"><div class="ic c-amber"><span class="msr">bedtime</span></div><h4>Sleep + skin habits</h4><p>Water, sleep and sunscreen — the real drivers of glowing skin.</p></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="badge c-rose"><span class="msr">favorite</span></span>Three honest truths</h3>
+      <div class="truth"><span class="e">🎯</span><div><b>You can't spot-reduce.</b> <span>Crunches don't burn belly fat specifically. Fat drops from your whole body as you get leaner — training the area builds the muscle so it looks toned once the fat's gone.</span></div></div>
+      <div class="truth"><span class="e">✨</span><div><b>Glow is mostly internal.</b> <span>Water, sleep, protein and sun protection do far more than any expensive serum or "detox" drink.</span></div></div>
+      <div class="truth"><span class="e">⏳</span><div><b>5 months = a real, visible change</b> <span>— firmer arms, a flatter belly, better posture, brighter skin. Not a movie transformation, and chasing one would just make you miserable at your own wedding.</span></div></div>
+    </div>
+
+    <div class="section-head" style="margin-top:8px;"><h2 style="font-size:1.3rem;">Milestones · July → December</h2></div>
+    <div class="ms">
+      <div class="ms-item"><div class="dot"><span class="msr">looks_one</span></div><div class="when">Month 1 · Jul–Aug</div><h4>Build the habit</h4><p>Learn the movements, get consistent, do the posture routine daily. Consistency beats intensity.</p></div>
+      <div class="ms-item"><div class="dot"><span class="msr">looks_two</span></div><div class="when">Months 2–3 · Aug–Oct</div><h4>It starts showing</h4><p>Progression kicks in — better posture, firmer arms/legs, belly trimming, skin brightening. The fun part.</p></div>
+      <div class="ms-item"><div class="dot"><span class="msr">looks_3</span></div><div class="when">Month 4 · Oct–Nov</div><h4>Dial it in</h4><p>Strength clearly up, visible recomposition. Tighten nutrition slightly only if you want to lean out more.</p></div>
+      <div class="ms-item"><div class="dot"><span class="msr">celebration</span></div><div class="when">Final weeks · Nov–Dec</div><h4>Peak &amp; glow</h4><p>Maintain — do not crash. No new skincare. Sleep lots, manage the chaos, show up rested and radiant.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:8px;">
+      <h3><span class="badge c-rose"><span class="msr">block</span></span>A few important don'ts</h3>
+      <ul class="dl">
+        <li class="no"><span class="msr">remove</span><span>Don't crash-diet or skip meals — it kills muscle, energy and skin. The worst move before a wedding.</span></li>
+        <li class="no"><span class="msr">remove</span><span>Don't rely on ab exercises to melt belly fat.</span></li>
+        <li class="no"><span class="msr">remove</span><span>Don't skip sleep for extra workouts — recovery is when the body changes.</span></li>
+        <li class="no"><span class="msr">remove</span><span>Don't compare yourselves to filtered social-media transformations.</span></li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <span class="msr">volunteer_activism</span>
+      <div>
+        <h3>Your biggest advantage</h3>
+        <p>You're doing this <b>together</b> — same meals, evening walks, keeping each other going. Couples who team up stick with it far more than people going solo. Make it something you enjoy. See you in December. ❤️</p>
+      </div>
+    </div>
+
+    <p class="note">
+      General wellness guidance, not personalised medical advice — if either of you has a health condition, takes medication, or is unsure, check with a doctor before starting, especially before heavier lifting.
+    </p>
+  </section>
+
+</main>
+
+<button class="fab" id="fab"><span class="msr">wb_sunny</span>Today</button>
+
+<script>
+/* =========================================================
+   EDIT THESE TWO THINGS to personalise:
+   1) Your wedding date          2) Your names
+   ========================================================= */
+const WEDDING_DATE = new Date("2026-12-15T00:00:00"); // ← change to your date
+const NAMES        = "";  // e.g. "Aarav & Meera" — leave "" to keep it generic
+
+/* =========================================================
+   THE PLAN DATA  ·  edit content here, not the code below
+   ---------------------------------------------------------
+   • SECTIONS = the 9 parts of every day (their look lives here)
+   • SHARED   = content identical every day (edit once)
+   • WORKOUTS = reusable workout definitions, referenced by id
+   • PLAN     = the 7 days; each day fills in its 9 sections
+   ========================================================= */
+const DAY_SHORT = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+// The 9 sections, in order, with their icon / colour / time label.
+const SECTIONS = [
+  {key:"morning",   c:"c-amber",  ic:"clear_day",           time:"On waking",   title:"Morning kickstart"},
+  {key:"posture",   c:"c-violet", ic:"self_improvement",    time:"5 minutes",   title:"Posture reset", kind:"list", lead:"Your fastest visible win — do it daily."},
+  {key:"breakfast", c:"c-green",  ic:"free_breakfast",      time:"Breakfast",   title:"Breakfast"},
+  {key:"snackAM",   c:"c-green",  ic:"nutrition",           time:"Mid-morning", title:"Snack"},
+  {key:"lunch",     c:"c-green",  ic:"restaurant",          time:"Lunch",       title:"Lunch"},
+  {key:"afternoon", c:"c-green",  ic:"emoji_food_beverage", time:"Afternoon",   title:"Tea + snack"},
+  {key:"workout",   c:"c-rose",   ic:"fitness_center",      time:"Workout",     title:"Workout", kind:"workout"},
+  {key:"dinner",    c:"c-green",  ic:"dinner_dining",       time:"Dinner",      title:"Dinner"},
+  {key:"night",     c:"c-indigo", ic:"bedtime",             time:"Wind-down",   title:"Night routine"},
+];
+
+// Content that is the SAME every day — change once, applies everywhere.
+// In any day below, write "shared" to use these (or replace with custom text).
+const SHARED = {
+  morning:"Big glass of warm water (add lemon if you like), then sunscreen SPF 30–50 before you head out — yes, even in winter.",
+  night:"Cleanse + moisturize (a richer cream in winter), then wind down for 7–8 hours of sleep — when your skin and muscles repair.",
+  posture:[
+    {nm:"Band pull-aparts", rp:"×20"},
+    {nm:"Wall angels (wall slides)", rp:"×10"},
+    {nm:"Doorway chest stretch", rp:"2 × 30s"},
+    {nm:"Chin tucks", rp:"×10"},
+    {nm:"Thoracic extension over a chair", rp:"×10"},
+  ],
+};
+
+const WORKOUTS = {
+  A:{title:"Full Body A", tag:"Push · Legs · Back", ex:[
+      {nm:"Goblet squat", rp:"3 × 10–12", swap:"Home: bodyweight squat", tip:"Chest up, sit back, knees track over your toes."},
+      {nm:"Dumbbell chest press", rp:"3 × 8–12", swap:"Home: push-ups (knees ok)"},
+      {nm:"One-arm dumbbell row", rp:"3 × 10–12 / side", swap:"Home: resistance-band row", tip:"Drive the elbow back and squeeze the shoulder blade."},
+      {nm:"Band pull-aparts · posture", rp:"3 × 15"},
+      {nm:"Plank", rp:"3 × 30–45s"},
+  ]},
+  B:{title:"Full Body B", tag:"Hinge · Shoulders · Pull", ex:[
+      {nm:"Romanian deadlift (dumbbells)", rp:"3 × 10–12", swap:"Home: glute bridge / hip hinge", tip:"Soft knees, push hips back, feel the hamstrings stretch."},
+      {nm:"Overhead shoulder press", rp:"3 × 8–12", swap:"Home: band press"},
+      {nm:"Lat pulldown / assisted pull-up", rp:"3 × 8–12", swap:"Home: band pulldown"},
+      {nm:"Face pulls / rear-delt fly · posture", rp:"3 × 12–15"},
+      {nm:"Bicep curls", rp:"3 × 10–12"},
+      {nm:"Dead bug", rp:"3 × 10 / side"},
+  ]},
+  C:{title:"Full Body C", tag:"Legs · Arms · Core", ex:[
+      {nm:"Reverse lunges / split squats", rp:"3 × 10 / leg", swap:"Home: bodyweight"},
+      {nm:"Incline push-up / chest fly", rp:"3 × 10–12"},
+      {nm:"Seated row", rp:"3 × 10–12", swap:"Home: band row"},
+      {nm:"Wall angels / reverse fly · posture", rp:"3 × 12–15"},
+      {nm:"Triceps + bicep curls", rp:"3 × 10–12"},
+      {nm:"Hanging / lying leg raise", rp:"3 × 12"},
+  ]},
+  rest:{title:"Rest from lifting", note:"Keep it light — a 30–40 min walk (aim 8–10k steps) plus today's 5-min posture reset. Your muscles grow on rest days."},
+  cardio:{title:"Light cardio day", note:"15–20 min of easy cardio — brisk walk, cycling or light intervals — plus the posture reset. Keep it gentle; it aids fat loss without eating into muscle."},
+  active:{title:"Active & fun", note:"A long walk together, yoga, badminton, swimming — whatever you enjoy. Movement should just feel good today. Don't forget the posture reset."},
+  restday:{title:"Full rest / gentle stretch", note:"Light mobility or a relaxed stroll, and sleep in a little. Recovery is when your body actually changes."},
+};
+
+// The week. To change a day, edit ONLY its section values here.
+// Meal sections take plain text. "workout" points to a WORKOUTS id above.
+// morning / posture / night say "shared" (from SHARED) unless you override them.
+const PLAN = [
+  { label:"Monday", chip:"FB A", protein:"~110g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"Veggie egg bhurji (3 eggs) + 2 multigrain toast + glass of milk",
+      snackAM:"Bowl of curd + almonds & pumpkin seeds + coconut water",
+      lunch:"2 roti + rajma + jeera bhindi + kachumber salad with lemon",
+      afternoon:"Roasted chana + green tea",
+      workout:{workoutId:"A"},
+      dinner:"Grilled paneer tikka + sautéed veg + small rice + chaas",
+      night:"shared",
+  }},
+  { label:"Tuesday", chip:"Walk", protein:"~105g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"2 vegetable besan chilla + mint chutney + glass of milk",
+      snackAM:"Greek yogurt + banana + flax seeds",
+      lunch:"2 roti + chana masala + lauki sabzi + cucumber salad + nimbu pani",
+      afternoon:"2 boiled eggs + green tea",
+      workout:{workoutId:"rest"},
+      dinner:"Tofu bhurji + mixed veg + 1 roti + curd",
+      night:"shared",
+  }},
+  { label:"Wednesday", chip:"FB B", protein:"~115g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"Masala oats with veggies + 2 boiled eggs",
+      snackAM:"Buttermilk (chaas) + roasted makhana",
+      lunch:"2 roti + moong dal + paneer bhurji + salad",
+      afternoon:"Sprouts chaat + green tea",
+      workout:{workoutId:"B"},
+      dinner:"Soya chunk curry + small jeera rice + salad",
+      night:"shared",
+  }},
+  { label:"Thursday", chip:"Cardio", protein:"~100g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"Paneer paratha (1, low oil) + curd",
+      snackAM:"Glass of milk + walnuts + a Brazil nut",
+      lunch:"2 roti + kadhi + mixed veg + salad",
+      afternoon:"Roasted peanuts / chana + green tea",
+      workout:{workoutId:"cardio"},
+      dinner:"Egg curry (2 eggs) + 1 roti + veg",
+      night:"shared",
+  }},
+  { label:"Friday", chip:"FB C", protein:"~110g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"Poha with peanuts & veg + 1 boiled egg + milk",
+      snackAM:"Greek yogurt + chia + fruit + amla–lemon water",
+      lunch:"2 roti + masoor dal + tinda/bhindi + salad",
+      afternoon:"Grilled paneer cubes + green tea",
+      workout:{workoutId:"C"},
+      dinner:"Paneer stir-fry + quinoa (or small rice) + chaas",
+      night:"shared",
+  }},
+  { label:"Saturday", chip:"Active", protein:"~100g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"Vegetable uttapam + sambar + milk",
+      snackAM:"Fruit bowl + mixed nuts (with a Brazil nut)",
+      lunch:"Chole + 2 roti (or 1 baked bhatura) + salad",
+      afternoon:"Roasted chana + green tea, or a fresh ABC juice (apple, beetroot, carrot)",
+      workout:{workoutId:"active"},
+      dinner:"Mushroom-paneer sabzi + 1 roti + curd",
+      night:"shared",
+  }},
+  { label:"Sunday", chip:"Rest", protein:"~100g protein", sections:{
+      morning:"shared", posture:"shared",
+      breakfast:"3-egg veggie omelette + 2 toast + milk (relaxed brunch)",
+      snackAM:"Light lassi + nuts",
+      lunch:"Small veg pulao + veg raita + paneer side + salad",
+      afternoon:"Fruit + green tea",
+      workout:{workoutId:"restday"},
+      dinner:"Moong dal khichdi + curd + salad (light reset) + turmeric milk before bed",
+      night:"shared",
+  }},
+];
+
+const TARGETS = [
+  {id:"water", ic:"water_drop", label:"Water 2.5–3 L"},
+  {id:"steps", ic:"directions_walk", label:"8–10k steps"},
+  {id:"sun",   ic:"wb_sunny", label:"Sunscreen"},
+  {id:"sleep", ic:"bedtime", label:"7–8h sleep"},
+];
+
+/* ---------- State (in-memory; resets each day naturally) ---------- */
+const todayIdx = (new Date().getDay() + 6) % 7;   // convert Sun=0 → Mon=0
+let selected = todayIdx;
+let doneSteps = {};   // per selected day: index -> true
+let doneTargets = {}; // id -> true
+
+/* ---------- Countdown ---------- */
+function computeCountdown(){
+  const now = new Date();
+  const ms = WEDDING_DATE - now;
+  if (ms <= 0) return {done:true};
+  const days = Math.ceil(ms / 86400000);
+  const weeks = Math.floor(days / 7);
+  const rem = days % 7;
+  return {done:false, days, weeks, rem};
+}
+function renderCountdown(){
+  const c = computeCountdown();
+  const pill = document.getElementById("pillCount");
+  const hw = document.getElementById("heroWeeks");
+  const hwu = document.getElementById("heroWeeksU");
+  if (c.done){
+    pill.textContent = "The big day! 🎉";
+    hw.textContent = "🎉"; hwu.textContent = "the big day is here";
+    return;
+  }
+  pill.textContent = c.weeks > 0 ? (c.weeks + (c.weeks===1?" week to go":" weeks to go")) : (c.days + " days to go");
+  hw.textContent = c.weeks > 0 ? c.weeks : c.days;
+  hwu.textContent = (c.weeks > 0 ? (c.weeks===1?"week":"weeks") : "days") + " to go" + (c.weeks>0 && c.rem>0 ? "  ·  +"+c.rem+"d" : "");
+}
+
+/* ---------- Rendering helpers (generic — driven by the data above) ---------- */
+function exerciseListHTML(ex){
+  return `<ul class="mini">${ex.map(e=>`
+      <li><div><span class="nm">${e.nm}</span>${e.swap?`<span class="swap">${e.swap}</span>`:""}${e.tip?`<details class="how"><summary><span class="msr" style="font-size:15px">help</span>how to do it</summary><div class="tip">${e.tip}</div></details>`:""}</div><span class="rp">${e.rp}</span></li>`).join("")}</ul>`;
+}
+function workoutHTML(id){
+  const wk = WORKOUTS[id];
+  if (wk.ex) return `<p style="margin:0 0 2px">${wk.tag} · ~45 min. Warm up 5 min first.</p>${exerciseListHTML(wk.ex)}`;
+  return `<p>${wk.note}</p>`;
+}
+// Resolve a day's section value ("shared" falls back to SHARED[key]).
+function sectionValue(day, key){
+  const v = day.sections[key];
+  return (v === "shared" || v === undefined) ? SHARED[key] : v;
+}
+// Turn a section + its value into the card body HTML.
+function sectionBodyHTML(sec, val){
+  if (sec.kind === "list")
+    return `${sec.lead?`<p>${sec.lead}</p>`:""}<ul class="mini">${val.map(p=>`<li><span class="nm">${p.nm}</span><span class="rp">${p.rp}</span></li>`).join("")}</ul>`;
+  if (sec.kind === "workout") return workoutHTML(val.workoutId);
+  return `<p>${val}</p>`;
+}
+
+function renderTimeline(){
+  const day = PLAN[selected];
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = SECTIONS.map((sec,i)=>{
+    const val = sectionValue(day, sec.key);
+    const title = sec.kind === "workout" ? WORKOUTS[val.workoutId].title : sec.title;
+    return `
+    <div class="tl-item ${sec.c} ${doneSteps[i]?"done":""}" data-i="${i}">
+      <div class="tl-line"></div>
+      <div class="tl-icon"><span class="msr">${sec.ic}</span></div>
+      <div class="tl-card">
+        <div class="tl-time">${sec.time}</div>
+        <h4><span class="h-txt">${title}</span>
+          <button class="tl-check" aria-label="Mark done"><span class="msr">check</span></button>
+        </h4>
+        ${sectionBodyHTML(sec, val)}
+      </div>
+    </div>`;
+  }).join("");
+
+  const total = SECTIONS.length;
+  tl.querySelectorAll(".tl-check").forEach(btn=>{
+    btn.addEventListener("click", e=>{
+      const item = e.target.closest(".tl-item");
+      const idx = +item.dataset.i;
+      doneSteps[idx] = !doneSteps[idx];
+      item.classList.toggle("done", doneSteps[idx]);
+      updateProgress(total);
+    });
+  });
+  updateProgress(total);
+}
+
+function updateProgress(total){
+  const done = Object.values(doneSteps).filter(Boolean).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  const fill = document.getElementById("dpFill");
+  if (fill) fill.style.width = pct + "%";
+  document.getElementById("progNum").textContent = done + " of " + total;
+}
+
+/* ---------- Day bar ---------- */
+function renderDaybar(){
+  const bar = document.getElementById("daybar");
+  bar.innerHTML = PLAN.map((d,i)=>`
+    <button class="daychip ${i===todayIdx?"today":""}" role="button" aria-pressed="${i===selected}" data-i="${i}">
+      <div class="dow">${DAY_SHORT[i]}</div><div class="type">${d.chip}</div></button>`).join("");
+  bar.querySelectorAll(".daychip").forEach(c=>{
+    c.addEventListener("click", ()=> switchDay(+c.dataset.i));
+  });
+}
+function renderHeader(){
+  const isToday = selected===todayIdx;
+  document.getElementById("dayTitle").textContent = (isToday ? "Today · " : "") + PLAN[selected].label;
+}
+function renderDaySummary(){
+  const day = PLAN[selected];
+  const wk = WORKOUTS[day.sections.workout.workoutId];
+  const isTrain = !!wk.ex;
+  const el = document.getElementById("daySummary");
+  el.classList.toggle("rest", !isTrain);
+  el.innerHTML = `
+    <div class="ds-icon"><span class="msr">${isTrain?"fitness_center":"directions_walk"}</span></div>
+    <div class="ds-main">
+      <span class="ds-day">${selected===todayIdx?"Today · ":""}${day.label}</span>
+      <span class="ds-focus">${wk.title}${isTrain?" · "+wk.tag:""}</span>
+    </div>
+    <span class="ds-pill"><span class="msr">bolt</span>${day.protein}</span>`;
+}
+function flashDay(){
+  ["daySummary","timeline"].forEach(id=>{
+    const n = document.getElementById(id);
+    if(!n) return;
+    n.style.animation = "none"; void n.offsetWidth; n.style.animation = "rise .32s ease both";
+  });
+}
+function switchDay(i){
+  selected = i;
+  doneSteps = {};
+  document.querySelectorAll(".daychip").forEach(x=>x.setAttribute("aria-pressed", x.dataset.i==selected));
+  renderHeader();
+  renderDaySummary();
+  renderTimeline();
+  flashDay();
+}
+
+/* ---------- Targets ---------- */
+function renderTargets(){
+  const wrap = document.getElementById("targets");
+  wrap.innerHTML = TARGETS.map(t=>`
+    <button class="target" data-id="${t.id}">
+      <span class="msr">${t.ic}</span>${t.label}<span class="msr tick">check</span>
+    </button>`).join("");
+  wrap.querySelectorAll(".target").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id=b.dataset.id; doneTargets[id]=!doneTargets[id];
+      b.classList.toggle("done", doneTargets[id]);
+    });
+  });
+}
+
+/* ---------- Diet meal cards ---------- */
+function renderMealCards(){
+  const box = document.getElementById("mealcards");
+  const mealSecs = [["breakfast","free_breakfast","Breakfast"],["snackAM","nutrition","Mid-morning"],["lunch","restaurant","Lunch"],["afternoon","emoji_food_beverage","Evening snack"],["dinner","dinner_dining","Dinner"]];
+  box.innerHTML = PLAN.map((d,i)=>{
+    const wtag = WORKOUTS[d.sections.workout.workoutId].title;
+    const meals = mealSecs.map(([k,ic,label])=>`
+      <div class="meal"><div class="k"><span class="msr">${ic}</span>${label}</div><div class="v">${d.sections[k]}</div></div>`).join("");
+    return `<div class="card${i===todayIdx?' is-today':''}">
+      <div class="mealcard-head"><h3>${d.label}${i===todayIdx?' <span class="today-badge">Today</span>':''}</h3><span class="tag">${wtag}</span></div>
+      ${meals}
+      <span class="protein-pill"><span class="msr">bolt</span>${d.protein}</span>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- Exercise cards ---------- */
+function renderPosture(){
+  document.getElementById("postureList").innerHTML =
+    SHARED.posture.map(p=>`<li><span class="nm">${p.nm}</span><span class="rp">${p.rp}</span></li>`).join("");
+}
+function renderWorkoutCards(){
+  const box = document.getElementById("workoutCards");
+  box.innerHTML = ["A","B","C"].map(w=>{
+    const wk = WORKOUTS[w];
+    return `<div class="card">
+      <h3><span class="badge c-rose"><span class="msr">fitness_center</span></span>${wk.title}</h3>
+      <p style="margin-bottom:2px;">${wk.tag} · ~45 min · 3 sets each, rest 60–90s.</p>
+      ${exerciseListHTML(wk.ex)}
+    </div>`;
+  }).join("");
+}
+
+/* ---------- Tabs ---------- */
+function initTabs(){
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach(t=>{
+    t.addEventListener("click", ()=>{
+      tabs.forEach(x=>x.setAttribute("aria-selected","false"));
+      t.setAttribute("aria-selected","true");
+      document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+      document.getElementById(t.dataset.tab).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+}
+function switchTo(tab){ document.querySelector(`.tab[data-tab="${tab}"]`).click(); }
+
+/* ---------- Init ---------- */
+function init(){
+  if (NAMES.trim()){
+    document.querySelector(".brand-text .title").textContent = NAMES.trim();
+    document.getElementById("brandSub").textContent = "Our glow-up plan";
+  }
+  renderCountdown();
+  renderDaybar();
+  renderHeader();
+  renderDaySummary();
+  renderTargets();
+  renderTimeline();
+  renderMealCards();
+  renderPosture();
+  renderWorkoutCards();
+  initTabs();
+  document.getElementById("fab").addEventListener("click", ()=>{
+    switchTo("daily");
+    switchDay(todayIdx);
+  });
+  // refresh countdown daily
+  setInterval(renderCountdown, 3600000);
+}
+init();
+</script>
+</body>
+</html>
