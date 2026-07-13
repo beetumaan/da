@@ -377,6 +377,39 @@ details.how .tip{font-size:.82rem;color:var(--on-surface-var);margin-top:5px;pad
 .fab:hover{transform:translateY(-2px);}
 .fab .msr{font-size:22px;}
 
+/* ---------- Exercise rows (tap for demo) ---------- */
+.mini li.ex-row{cursor:pointer;border-radius:8px;margin:0 -6px;padding:2px 6px;transition:background .15s;}
+.mini li.ex-row:hover{background:var(--sc-low);}
+.ex-go{display:inline-flex;align-items:center;gap:6px;flex:none;}
+.ex-go .msr{font-size:19px;color:var(--primary);}
+
+/* ---------- Bottom sheet ---------- */
+.sheet-scrim{position:fixed;inset:0;background:rgba(20,5,12,.45);opacity:0;visibility:hidden;transition:opacity .25s;z-index:50;}
+.sheet-scrim.open{opacity:1;visibility:visible;}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--sc-lowest);border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--e3);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.7,.2,1);max-height:88vh;display:flex;flex-direction:column;max-width:880px;margin:0 auto;}
+.sheet.open{transform:translateY(0);}
+.sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--outline-var);margin:10px auto 2px;flex:none;}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:6px 18px 12px;border-bottom:1px solid var(--outline-var);flex:none;}
+.sheet-head h3{font-family:"Poppins";font-size:1.15rem;font-weight:600;flex:1;margin:0;}
+.sheet-close{appearance:none;border:none;background:var(--sc-high);color:var(--on-surface);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;}
+.sheet-body{padding:16px 18px 28px;overflow-y:auto;}
+.demo{background:var(--sc-low);border-radius:var(--r-lg);padding:12px;display:grid;place-items:center;margin-bottom:16px;}
+.demo img{width:100%;max-width:320px;border-radius:var(--r-md);display:block;}
+.sheet-reps{display:inline-flex;align-items:center;gap:6px;background:var(--primary-container);color:var(--on-primary-container);font-family:"Poppins";font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:var(--r-full);margin-bottom:16px;}
+.sheet-reps .msr{font-size:16px;}
+.sheet-steps{list-style:none;counter-reset:s;padding:0;margin:0 0 16px;display:grid;gap:10px;}
+.sheet-steps li{counter-increment:s;display:flex;gap:12px;font-size:.92rem;align-items:flex-start;}
+.sheet-steps li::before{content:counter(s);flex:none;width:23px;height:23px;border-radius:50%;background:var(--primary);color:#fff;font-family:"Poppins";font-weight:700;font-size:.76rem;display:grid;place-items:center;margin-top:1px;}
+.sheet-note{display:flex;gap:10px;font-size:.88rem;padding:10px 12px;border-radius:var(--r-md);margin-bottom:8px;align-items:flex-start;}
+.sheet-note.cue{background:var(--green-c);color:var(--on-green-c);}
+.sheet-note.miss{background:#FFDAD6;color:#5b0e12;}
+.sheet-note .msr{flex:none;font-size:20px;}
+.sheet-note.cue .msr{color:var(--green);}
+.sheet-note.miss .msr{color:#B3261E;}
+.sheet-muscles{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px;}
+.sheet-video{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:var(--r-full);border:1px solid var(--outline);background:transparent;color:var(--primary);font-family:"Poppins";font-weight:600;font-size:.92rem;text-decoration:none;cursor:pointer;}
+.sheet-video .msr{font-size:20px;}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 }
@@ -494,8 +527,8 @@ details.how .tip{font-size:.82rem;color:var(--on-surface-var);margin-top:5px;pad
     </div>
 
     <div class="card">
-      <h3><span class="badge c-violet"><span class="msr">self_improvement</span></span>Daily posture reset · 5 min</h3>
-      <p>Do this <b>every day</b> — it's the fastest visible win for both of you and directly fixes the inward shoulders.</p>
+      <h3><span class="badge c-violet"><span class="msr">self_improvement</span></span>Daily posture &amp; mobility · 6–7 min</h3>
+      <p>Do this <b>every day</b> — it undoes desk posture: opening the rounded shoulders up top <i>and</i> the tight hips from sitting all day. Your fastest visible win.</p>
       <ul class="mini" id="postureList"></ul>
     </div>
 
@@ -630,6 +663,24 @@ details.how .tip{font-size:.82rem;color:var(--on-surface-var);margin-top:5px;pad
 
 <button class="fab" id="fab"><span class="msr">wb_sunny</span>Today</button>
 
+<div class="sheet-scrim" id="sheetScrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h3 id="sheetTitle">Exercise</h3>
+    <button class="sheet-close" id="sheetClose" aria-label="Close"><span class="msr">close</span></button>
+  </div>
+  <div class="sheet-body">
+    <div class="demo" id="sheetDemo"></div>
+    <div class="sheet-reps" id="sheetRepsWrap"><span class="msr">fitness_center</span><span id="sheetReps"></span></div>
+    <ol class="sheet-steps" id="sheetSteps"></ol>
+    <div class="sheet-note cue" id="sheetCue"><span class="msr">check_circle</span><span><b>Cue: </b><span id="sheetCueTxt"></span></span></div>
+    <div class="sheet-note miss" id="sheetMiss"><span class="msr">warning</span><span><b>Avoid: </b><span id="sheetMissTxt"></span></span></div>
+    <div class="sheet-muscles" id="sheetMuscles"></div>
+    <a class="sheet-video" id="sheetVideo" target="_blank" rel="noopener"><span class="msr">play_circle</span>Watch a video demo</a>
+  </div>
+</div>
+
 <script>
 /* =========================================================
    EDIT THESE TWO THINGS to personalise:
@@ -649,9 +700,11 @@ const NAMES        = "";  // e.g. "Aarav & Meera" — leave "" to keep it generi
 const DAY_SHORT = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
 // The 9 sections, in order, with their icon / colour / time label.
+// A day that leaves a section out (e.g. weekend brunch instead of breakfast+lunch) simply skips it.
 const SECTIONS = [
   {key:"morning",   c:"c-amber",  ic:"clear_day",           time:"On waking",   title:"Morning kickstart"},
-  {key:"posture",   c:"c-violet", ic:"self_improvement",    time:"5 minutes",   title:"Posture reset", kind:"list", lead:"Your fastest visible win — do it daily."},
+  {key:"posture",   c:"c-violet", ic:"self_improvement",    time:"6–7 min",   title:"Posture & mobility", kind:"list", lead:"Undo desk posture — open the shoulders up top and the hips from sitting. Your fastest visible win, so do it daily."},
+  {key:"brunch",    c:"c-green",  ic:"brunch_dining",       time:"Late morning",title:"Brunch"},
   {key:"breakfast", c:"c-green",  ic:"free_breakfast",      time:"Breakfast",   title:"Breakfast"},
   {key:"snackAM",   c:"c-green",  ic:"nutrition",           time:"Mid-morning", title:"Snack"},
   {key:"lunch",     c:"c-green",  ic:"restaurant",          time:"Lunch",       title:"Lunch"},
@@ -672,6 +725,8 @@ const SHARED = {
     {nm:"Doorway chest stretch", rp:"2 × 30s"},
     {nm:"Chin tucks", rp:"×10"},
     {nm:"Thoracic extension over a chair", rp:"×10"},
+    {nm:"Kneeling hip-flexor stretch", rp:"2 × 30s / side"},
+    {nm:"Figure-4 glute stretch", rp:"2 × 30s / side"},
   ],
 };
 
@@ -703,6 +758,36 @@ const WORKOUTS = {
   cardio:{title:"Light cardio day", note:"15–20 min of easy cardio — brisk walk, cycling or light intervals — plus the posture reset. Keep it gentle; it aids fat loss without eating into muscle."},
   active:{title:"Active & fun", note:"A long walk together, yoga, badminton, swimming — whatever you enjoy. Movement should just feel good today. Don't forget the posture reset."},
   restday:{title:"Full rest / gentle stretch", note:"Light mobility or a relaxed stroll, and sleep in a little. Recovery is when your body actually changes."},
+};
+
+// Per-exercise how-to for the demo sheet, keyed by a slug of the name.
+// Fields: steps, a cue, a common mistake, and muscles.
+// To show a demo, add  img:"gifs/goblet-squat.gif"  (a file in your repo) or a full https URL to that entry.
+// (The "pattern" field is unused now that the schematic animation is gone — safe to ignore.)
+const EXERCISE_INFO = {
+  "goblet-squat":{pattern:"squat",muscles:["Quads","Glutes","Core"],steps:["Hold a weight at your chest, feet shoulder-width apart.","Sit back and down, knees tracking over your toes.","Go as low as is comfortable, then drive up through your heels."],cue:"Chest up, weight in your heels.",mistake:"Knees caving in or heels lifting."},
+  "dumbbell-chest-press":{pattern:"push",muscles:["Chest","Shoulders","Triceps"],steps:["Lie back, dumbbells at chest height, elbows about 45°.","Press up until your arms are straight.","Lower slowly and under control."],cue:"Keep wrists stacked over elbows.",mistake:"Flaring elbows straight out to the sides."},
+  "one-arm-dumbbell-row":{pattern:"pull",muscles:["Upper back","Lats","Biceps"],steps:["Hand and knee on a bench, back flat.","Pull the dumbbell to your hip, elbow close to your body.","Squeeze the shoulder blade, then lower slowly."],cue:"Lead with the elbow, not the hand.",mistake:"Rounding or twisting the back."},
+  "band-pull-aparts":{pattern:"pull",muscles:["Rear delts","Upper back","Posture"],steps:["Hold a band at shoulder height, arms straight out.","Pull it apart toward your chest, squeezing shoulder blades.","Return slowly with control."],cue:"Keep shoulders down, away from your ears.",mistake:"Shrugging or bending the elbows."},
+  "plank":{pattern:"core",muscles:["Core","Shoulders"],steps:["Forearms under shoulders, body in a straight line.","Brace your abs and squeeze your glutes.","Hold, breathing steadily."],cue:"Straight line from head to heels.",mistake:"Hips sagging down or piking up."},
+  "romanian-deadlift":{pattern:"hinge",muscles:["Hamstrings","Glutes","Back"],steps:["Stand with weights in front of your thighs, soft knees.","Push your hips back, lowering the weights along your legs.","Feel the hamstring stretch, then drive hips forward to stand."],cue:"Hinge at the hips, not the waist.",mistake:"Rounding the lower back."},
+  "overhead-shoulder-press":{pattern:"overhead",muscles:["Shoulders","Triceps","Core"],steps:["Weights at shoulder height, core braced.","Press straight overhead until your arms lock out.","Lower slowly back to your shoulders."],cue:"Ribs down — don't arch your back.",mistake:"Leaning back to heave the weight up."},
+  "lat-pulldown-assisted-pull-up":{pattern:"pull",muscles:["Lats","Upper back","Biceps"],steps:["Grip slightly wider than your shoulders.","Pull the bar to your upper chest, driving elbows down.","Control the bar back up."],cue:"Lead with the elbows, chest up.",mistake:"Using momentum or swinging."},
+  "face-pulls-rear-delt-fly":{pattern:"pull",muscles:["Rear delts","Upper back","Posture"],steps:["Pull a band or cable toward your face, elbows high.","Squeeze the shoulder blades at the end.","Return slowly."],cue:"Aim your hands past your ears.",mistake:"Shrugging the shoulders up."},
+  "bicep-curls":{pattern:"curl",muscles:["Biceps","Forearms"],steps:["Hold weights at your sides, palms facing forward.","Curl up without swinging your body.","Lower slowly, all the way down."],cue:"Keep elbows pinned to your sides.",mistake:"Swinging for momentum."},
+  "dead-bug":{pattern:"core",muscles:["Deep core","Abs"],steps:["Lie on your back, arms up, knees over hips.","Lower the opposite arm and leg slowly.","Return and switch, keeping your back flat."],cue:"Press your lower back into the floor.",mistake:"Arching your back as you extend."},
+  "reverse-lunges-split-squats":{pattern:"squat",muscles:["Quads","Glutes","Balance"],steps:["Step one foot back and lower the back knee toward the floor.","Keep the front shin close to vertical.","Push through the front heel to stand back up."],cue:"Most of your weight on the front foot.",mistake:"Front knee collapsing inward."},
+  "incline-push-up-chest-fly":{pattern:"push",muscles:["Chest","Shoulders","Triceps"],steps:["Hands on a raised surface, body in a straight line.","Lower your chest toward it, elbows about 45°.","Press back up."],cue:"Body stays in one straight line.",mistake:"Dropping the hips or the head."},
+  "seated-row":{pattern:"pull",muscles:["Upper back","Lats","Biceps"],steps:["Sit tall with a slight knee bend, grip the handle.","Pull to your stomach, elbows close.","Squeeze shoulder blades, then return slowly."],cue:"Chest proud — don't hunch.",mistake:"Leaning way back to pull."},
+  "wall-angels-reverse-fly":{pattern:"pull",muscles:["Upper back","Rear delts","Posture"],steps:["Back flat against a wall, arms in a goalpost shape.","Slide your arms up and down, keeping them on the wall.","Move slowly and controlled."],cue:"Keep wrists and elbows touching the wall.",mistake:"Arching the lower back off the wall."},
+  "triceps-bicep-curls":{pattern:"curl",muscles:["Biceps","Triceps"],steps:["Curl the weights up for biceps, lower slowly.","For triceps, extend your arms fully against the resistance.","Keep your elbows still throughout."],cue:"Only the forearms move.",mistake:"Swinging the elbows around."},
+  "hanging-lying-leg-raise":{pattern:"core",muscles:["Lower abs","Core"],steps:["Hang from a bar, or lie on your back.","Raise your legs with control.","Lower them slowly without swinging."],cue:"Slow and controlled — no swinging.",mistake:"Flinging the legs with momentum."},
+  "wall-angels":{pattern:"pull",muscles:["Upper back","Posture"],steps:["Stand with your back flat to a wall, arms in a goalpost.","Slide your arms up and down, keeping them on the wall.","Go slowly."],cue:"Keep contact with the wall the whole time.",mistake:"Lower back arching off the wall."},
+  "doorway-chest-stretch":{pattern:"stretch",muscles:["Chest","Front shoulders"],steps:["Place a forearm on a doorframe, elbow about shoulder height.","Step through gently until you feel a stretch across the chest.","Hold and breathe, then switch sides."],cue:"A gentle stretch — never painful.",mistake:"Over-stretching or bouncing."},
+  "chin-tucks":{pattern:"stretch",muscles:["Neck","Posture"],steps:["Gently draw your chin straight back (make a 'double chin').","Hold for a few seconds.","Relax and repeat."],cue:"Keep your eyes level — don't tilt.",mistake:"Tilting the head up or down."},
+  "thoracic-extension-over-a-chair":{pattern:"stretch",muscles:["Mid-back","Posture"],steps:["Sit with your hands behind your head.","Gently arch your upper back over the chair edge.","Return and repeat."],cue:"Move from the upper back, not the lower.",mistake:"Arching the lower back instead."},
+  "kneeling-hip-flexor-stretch":{pattern:"stretch",muscles:["Hip flexors"],steps:["Kneel on one knee with the other foot in front.","Tuck your hips under and gently press forward.","Hold, feeling the front of the hip; switch sides."],cue:"Squeeze the glute on the kneeling side.",mistake:"Leaning forward instead of tucking the hips."},
+  "figure-4-glute-stretch":{pattern:"stretch",muscles:["Glutes","Hips"],steps:["Lie on your back and cross one ankle over the opposite knee.","Pull the back thigh toward you.","Hold, feeling the glute; switch sides."],cue:"Keep your head and shoulders relaxed.",mistake:"Holding your breath or forcing it."},
 };
 
 // The week. To change a day, edit ONLY its section values here.
@@ -761,20 +846,18 @@ const PLAN = [
   }},
   { label:"Saturday", chip:"Active", protein:"~100g protein", sections:{
       morning:"shared", posture:"shared",
-      breakfast:"Vegetable uttapam + sambar + milk",
-      snackAM:"Fruit bowl + mixed nuts (with a Brazil nut)",
-      lunch:"Chole + 2 roti (or 1 baked bhatura) + salad",
-      afternoon:"Roasted chana + green tea, or a fresh ABC juice (apple, beetroot, carrot)",
+      // weekend: brunch replaces breakfast + lunch (late wake-up)
+      brunch:"3-egg veggie omelette + vegetable uttapam with sambar + a bowl of chole + salad",
+      afternoon:"Fruit + mixed nuts (with a Brazil nut), or a fresh ABC juice (apple, beetroot, carrot)",
       workout:{workoutId:"active"},
       dinner:"Mushroom-paneer sabzi + 1 roti + curd",
       night:"shared",
   }},
   { label:"Sunday", chip:"Rest", protein:"~100g protein", sections:{
       morning:"shared", posture:"shared",
-      breakfast:"3-egg veggie omelette + 2 toast + milk (relaxed brunch)",
-      snackAM:"Light lassi + nuts",
-      lunch:"Small veg pulao + veg raita + paneer side + salad",
-      afternoon:"Fruit + green tea",
+      // weekend: brunch replaces breakfast + lunch (late wake-up)
+      brunch:"3-egg veggie omelette + 2 toast + small veg pulao with paneer + raita + salad",
+      afternoon:"Light lassi + fruit + nuts",
       workout:{workoutId:"restday"},
       dinner:"Moong dal khichdi + curd + salad (light reset) + turmeric milk before bed",
       night:"shared",
@@ -820,9 +903,15 @@ function renderCountdown(){
 }
 
 /* ---------- Rendering helpers (generic — driven by the data above) ---------- */
+function slug(nm){
+  return nm.split("·")[0].replace(/\([^)]*\)/g,"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+}
+function exRow(nm, rp, swap){
+  const name = nm.split("·")[0].trim();
+  return `<li class="ex-row" data-ex="${slug(nm)}" data-name="${name}" data-rp="${rp}"><div><span class="nm">${nm}</span>${swap?`<span class="swap">${swap}</span>`:""}</div><span class="ex-go"><span class="rp">${rp}</span><span class="msr">play_circle</span></span></li>`;
+}
 function exerciseListHTML(ex){
-  return `<ul class="mini">${ex.map(e=>`
-      <li><div><span class="nm">${e.nm}</span>${e.swap?`<span class="swap">${e.swap}</span>`:""}${e.tip?`<details class="how"><summary><span class="msr" style="font-size:15px">help</span>how to do it</summary><div class="tip">${e.tip}</div></details>`:""}</div><span class="rp">${e.rp}</span></li>`).join("")}</ul>`;
+  return `<ul class="mini exlist">${ex.map(e=>exRow(e.nm, e.rp, e.swap)).join("")}</ul>`;
 }
 function workoutHTML(id){
   const wk = WORKOUTS[id];
@@ -837,7 +926,7 @@ function sectionValue(day, key){
 // Turn a section + its value into the card body HTML.
 function sectionBodyHTML(sec, val){
   if (sec.kind === "list")
-    return `${sec.lead?`<p>${sec.lead}</p>`:""}<ul class="mini">${val.map(p=>`<li><span class="nm">${p.nm}</span><span class="rp">${p.rp}</span></li>`).join("")}</ul>`;
+    return `${sec.lead?`<p>${sec.lead}</p>`:""}<ul class="mini exlist">${val.map(p=>exRow(p.nm, p.rp)).join("")}</ul>`;
   if (sec.kind === "workout") return workoutHTML(val.workoutId);
   return `<p>${val}</p>`;
 }
@@ -845,8 +934,11 @@ function sectionBodyHTML(sec, val){
 function renderTimeline(){
   const day = PLAN[selected];
   const tl = document.getElementById("timeline");
+  let shown = 0;
   tl.innerHTML = SECTIONS.map((sec,i)=>{
     const val = sectionValue(day, sec.key);
+    if (val == null || val === "") return "";   // this day doesn't have this section — skip it
+    shown++;
     const title = sec.kind === "workout" ? WORKOUTS[val.workoutId].title : sec.title;
     return `
     <div class="tl-item ${sec.c} ${doneSteps[i]?"done":""}" data-i="${i}">
@@ -862,7 +954,7 @@ function renderTimeline(){
     </div>`;
   }).join("");
 
-  const total = SECTIONS.length;
+  const total = shown;
   tl.querySelectorAll(".tl-check").forEach(btn=>{
     btn.addEventListener("click", e=>{
       const item = e.target.closest(".tl-item");
@@ -946,10 +1038,10 @@ function renderTargets(){
 /* ---------- Diet meal cards ---------- */
 function renderMealCards(){
   const box = document.getElementById("mealcards");
-  const mealSecs = [["breakfast","free_breakfast","Breakfast"],["snackAM","nutrition","Mid-morning"],["lunch","restaurant","Lunch"],["afternoon","emoji_food_beverage","Evening snack"],["dinner","dinner_dining","Dinner"]];
+  const mealSecs = [["brunch","brunch_dining","Brunch"],["breakfast","free_breakfast","Breakfast"],["snackAM","nutrition","Mid-morning"],["lunch","restaurant","Lunch"],["afternoon","emoji_food_beverage","Evening snack"],["dinner","dinner_dining","Dinner"]];
   box.innerHTML = PLAN.map((d,i)=>{
     const wtag = WORKOUTS[d.sections.workout.workoutId].title;
-    const meals = mealSecs.map(([k,ic,label])=>`
+    const meals = mealSecs.filter(([k])=> d.sections[k]).map(([k,ic,label])=>`
       <div class="meal"><div class="k"><span class="msr">${ic}</span>${label}</div><div class="v">${d.sections[k]}</div></div>`).join("");
     return `<div class="card${i===todayIdx?' is-today':''}">
       <div class="mealcard-head"><h3>${d.label}${i===todayIdx?' <span class="today-badge">Today</span>':''}</h3><span class="tag">${wtag}</span></div>
@@ -962,7 +1054,7 @@ function renderMealCards(){
 /* ---------- Exercise cards ---------- */
 function renderPosture(){
   document.getElementById("postureList").innerHTML =
-    SHARED.posture.map(p=>`<li><span class="nm">${p.nm}</span><span class="rp">${p.rp}</span></li>`).join("");
+    SHARED.posture.map(p=>exRow(p.nm, p.rp)).join("");
 }
 function renderWorkoutCards(){
   const box = document.getElementById("workoutCards");
@@ -991,6 +1083,44 @@ function initTabs(){
 }
 function switchTo(tab){ document.querySelector(`.tab[data-tab="${tab}"]`).click(); }
 
+/* ---------- Exercise demo sheet ---------- */
+function openExercise(key, name, rp){
+  const info = EXERCISE_INFO[key] || {};
+  document.getElementById("sheetTitle").textContent = name || "Exercise";
+  const demo = document.getElementById("sheetDemo");
+  if (info.img){ demo.innerHTML = `<img src="${info.img}" alt="${(name||"exercise")} demonstration" loading="lazy">`; demo.style.display = ""; }
+  else { demo.innerHTML = ""; demo.style.display = "none"; }
+  const repsWrap = document.getElementById("sheetRepsWrap");
+  if (rp){ document.getElementById("sheetReps").textContent = rp; repsWrap.style.display = ""; }
+  else repsWrap.style.display = "none";
+  const steps = info.steps || ["Move slowly through the full range with control.","Keep good form and breathe steadily."];
+  document.getElementById("sheetSteps").innerHTML = steps.map(s=>`<li>${s}</li>`).join("");
+  const cue = document.getElementById("sheetCue");
+  if (info.cue){ document.getElementById("sheetCueTxt").textContent = info.cue; cue.style.display = ""; } else cue.style.display = "none";
+  const miss = document.getElementById("sheetMiss");
+  if (info.mistake){ document.getElementById("sheetMissTxt").textContent = info.mistake; miss.style.display = ""; } else miss.style.display = "none";
+  const mus = info.muscles || [];
+  document.getElementById("sheetMuscles").innerHTML = mus.map(m=>`<span class="chip">${m}</span>`).join("");
+  document.getElementById("sheetVideo").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent("how to do " + (name || "exercise"));
+  document.getElementById("sheetScrim").classList.add("open");
+  document.getElementById("sheet").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeSheet(){
+  document.getElementById("sheetScrim").classList.remove("open");
+  document.getElementById("sheet").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function initSheet(){
+  document.addEventListener("click", e=>{
+    const row = e.target.closest(".ex-row");
+    if (row) openExercise(row.dataset.ex, row.dataset.name, row.dataset.rp);
+  });
+  document.getElementById("sheetScrim").addEventListener("click", closeSheet);
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e=>{ if (e.key === "Escape") closeSheet(); });
+}
+
 /* ---------- Init ---------- */
 function init(){
   if (NAMES.trim()){
@@ -1007,6 +1137,7 @@ function init(){
   renderPosture();
   renderWorkoutCards();
   initTabs();
+  initSheet();
   document.getElementById("fab").addEventListener("click", ()=>{
     switchTo("daily");
     switchDay(todayIdx);
