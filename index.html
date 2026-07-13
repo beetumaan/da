@@ -539,6 +539,12 @@ details.how .tip{font-size:.82rem;color:var(--on-surface-var);margin-top:5px;pad
       <p><b>Walk 8,000–10,000 steps a day</b> — an evening walk together is the perfect couple habit and fat-loss tool.</p>
       <p>Add 1–2 easy cardio sessions a week (brisk walk, cycling, light intervals) for your heart and a little extra fat loss. Don't overdo it — too much cardio eats into the muscle you're building.</p>
     </div>
+
+    <div class="card">
+      <h3><span class="badge c-green"><span class="msr">footprint</span></span>Feet &amp; alignment</h3>
+      <p>Gentle strength &amp; mobility for the feet, ankles and hips — this supports a stronger arch, a straighter foot position and better knee tracking. Do it daily or after a workout; tap any move for the how-to.</p>
+      <ul class="mini exlist" id="feetList"></ul>
+    </div>
   </section>
 
   <!-- ============ SKINCARE ============ -->
@@ -788,7 +794,23 @@ const EXERCISE_INFO = {
   "thoracic-extension-over-a-chair":{pattern:"stretch",muscles:["Mid-back","Posture"],steps:["Sit with your hands behind your head.","Gently arch your upper back over the chair edge.","Return and repeat."],cue:"Move from the upper back, not the lower.",mistake:"Arching the lower back instead."},
   "kneeling-hip-flexor-stretch":{pattern:"stretch",muscles:["Hip flexors"],steps:["Kneel on one knee with the other foot in front.","Tuck your hips under and gently press forward.","Hold, feeling the front of the hip; switch sides."],cue:"Squeeze the glute on the kneeling side.",mistake:"Leaning forward instead of tucking the hips."},
   "figure-4-glute-stretch":{pattern:"stretch",muscles:["Glutes","Hips"],steps:["Lie on your back and cross one ankle over the opposite knee.","Pull the back thigh toward you.","Hold, feeling the glute; switch sides."],cue:"Keep your head and shoulders relaxed.",mistake:"Holding your breath or forcing it."},
+  "short-foot-arch-lift":{muscles:["Arch","Foot"],steps:["Sit or stand with your foot flat.","Without curling your toes, gently draw the ball of your foot toward your heel, lifting the arch.","Hold a few seconds, then relax."],cue:"Keep toes long and relaxed — the arch does the work.",mistake:"Scrunching the toes instead of lifting the arch."},
+  "calf-raises":{muscles:["Calves","Foot","Arch"],steps:["Stand tall, feet hip-width apart.","Rise onto the balls of your feet, pressing through the big toe.","Lower slowly and controlled."],cue:"Press evenly through the big toe — don't roll to the outer foot.",mistake:"Rolling onto the outer edge of the foot."},
+  "wall-calf-stretch":{muscles:["Calves","Ankle mobility"],steps:["Hands on a wall, one foot back with the heel down.","Lean in until you feel a calf stretch.","Hold; then bend the back knee slightly to stretch lower. Switch sides."],cue:"Keep the back heel planted.",mistake:"Letting the back heel lift."},
+  "towel-scrunches":{muscles:["Foot","Arch"],steps:["Sit with a towel flat under your foot.","Scrunch it toward you using only your toes.","Release and repeat."],cue:"Small, controlled scrunches.",mistake:"Using the whole leg instead of the toes."},
+  "clamshells":{muscles:["Glute med","Hip rotators"],steps:["Lie on your side, knees bent, feet together.","Keeping your feet touching, lift the top knee like a clam opening.","Lower slowly; keep your hips stacked."],cue:"Keep hips still — the motion comes from the hip.",mistake:"Rolling the top hip backward to cheat."},
+  "glute-bridge":{muscles:["Glutes","Hamstrings","Core"],steps:["Lie on your back, knees bent, feet flat.","Squeeze your glutes and lift your hips to a straight line.","Lower slowly."],cue:"Push through your heels; squeeze glutes at the top.",mistake:"Arching the lower back instead of using the glutes."},
 };
+
+// Foot, ankle & hip routine (her) — supports the arch, foot position and knee tracking.
+const FEET = [
+  {nm:"Short-foot arch lift", rp:"3 × 10"},
+  {nm:"Calf raises (push through big toe)", rp:"3 × 12"},
+  {nm:"Wall calf stretch", rp:"2 × 30s / side"},
+  {nm:"Towel scrunches", rp:"2 × 15"},
+  {nm:"Clamshells", rp:"2 × 12 / side"},
+  {nm:"Glute bridge", rp:"3 × 12"},
+];
 
 // The week. To change a day, edit ONLY its section values here.
 // Meal sections take plain text. "workout" points to a WORKOUTS id above.
@@ -1056,6 +1078,10 @@ function renderPosture(){
   document.getElementById("postureList").innerHTML =
     SHARED.posture.map(p=>exRow(p.nm, p.rp)).join("");
 }
+function renderFeet(){
+  const el = document.getElementById("feetList");
+  if (el) el.innerHTML = FEET.map(p=>exRow(p.nm, p.rp)).join("");
+}
 function renderWorkoutCards(){
   const box = document.getElementById("workoutCards");
   box.innerHTML = ["A","B","C"].map(w=>{
@@ -1136,6 +1162,7 @@ function init(){
   renderMealCards();
   renderPosture();
   renderWorkoutCards();
+  renderFeet();
   initTabs();
   initSheet();
   document.getElementById("fab").addEventListener("click", ()=>{
